@@ -1,0 +1,143 @@
+ <!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogiTrans Express - Conductores</title>
+    <link rel="stylesheet" href="css/inicio.css" />
+    <link rel="stylesheet" href="css/conductores.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <h1>LogiTrans Express</h1>
+      <div class="usuario">
+        <span id="nombre-usuario"></span>
+        <span id="rol-usuario" class="rol"></span>
+        <button id="logout-btn">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <a href="inicio.html">Inicio</a>
+      <a href="conductores.html" class="activo">Conductores</a>
+      <a href="#">Vehículos</a>
+      <a href="#">Rutas</a>
+      <a href="#">Programación</a>
+      <a href="#">Viajes</a>
+    </nav>
+
+    <main class="contenido">
+      <div class="titulo">
+        <h2>Conductores</h2>
+        <button id="nuevo-btn" class="btn-principal">+ Registrar conductor</button>
+      </div>
+
+      <!-- Filtros de búsqueda -->
+      <form name="filtros-form" class="filtros">
+        <input type="text" name="documento" placeholder="Documento" />
+        <input type="text" name="licencia" placeholder="N° de licencia" />
+        <select name="estado">
+          <option value="">Todos los estados</option>
+          <option value="disponible">Disponible</option>
+          <option value="en_ruta">En ruta</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+        <button type="submit">Buscar</button>
+        <button type="reset">Limpiar</button>
+      </form>
+
+      <!-- Tabla -->
+      <div class="tabla-contenedor">
+        <table id="conductores-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Documento</th>
+              <th>Teléfono</th>
+              <th>Licencia</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Formulario (crear / editar) -->
+    <div id="form-modal" class="modal close">
+      <form name="conductor-form" class="modal-contenido" novalidate>
+        <h3 id="form-titulo">Registrar conductor</h3>
+
+        <div class="grid">
+          <div class="campo">
+            <label>Nombres</label>
+            <input type="text" name="nombres" />
+          </div>
+          <div class="campo">
+            <label>Apellidos</label>
+            <input type="text" name="apellidos" />
+          </div>
+          <div class="campo">
+            <label>Documento</label>
+            <input type="text" name="documento" />
+          </div>
+          <div class="campo">
+            <label>Teléfono</label>
+            <input type="text" name="telefono" />
+          </div>
+          <div class="campo">
+            <label>Correo electrónico</label>
+            <input type="email" name="correo" />
+          </div>
+          <div class="campo">
+            <label>Número de licencia</label>
+            <input type="text" name="numero_licencia" />
+          </div>
+          <div class="campo">
+            <label>Categoría de licencia</label>
+            <select name="categoria_licencia">
+              <option value="">Seleccione...</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="B3">B3</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+              <option value="C3">C3</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Vencimiento de licencia</label>
+            <input type="date" name="fecha_vencimiento_licencia" />
+          </div>
+          <div class="campo">
+            <label>Estado</label>
+            <select name="estado">
+              <option value="disponible">Disponible</option>
+              <option value="en_ruta">En ruta</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error hidden"></p>
+
+        <div class="botones">
+          <button type="button" id="cancelar-btn">Cancelar</button>
+          <button type="submit" class="btn-principal">Guardar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="msg-content" class="msg hidden"><p></p></div>
+
+    <script src="js/services/auth_services.js"></script>
+    <script src="js/services/conductores_services.js"></script>
+    <script src="js/components/conductores_components.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/conductores.js"></script>
+  </body>
+</html>
