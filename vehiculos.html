@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogiTrans Express - Vehículos</title>
+    <link rel="stylesheet" href="css/inicio.css" />
+    <link rel="stylesheet" href="css/conductores.css" />
+    <link rel="stylesheet" href="css/vehiculos.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <h1>LogiTrans Express</h1>
+      <div class="usuario">
+        <span id="nombre-usuario"></span>
+        <span id="rol-usuario" class="rol"></span>
+        <button id="logout-btn">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <a href="inicio.html">Inicio</a>
+      <a href="conductores.html">Conductores</a>
+      <a href="vehiculos.html" class="activo">Vehículos</a>
+      <a href="#">Rutas</a>
+      <a href="#">Programación</a>
+      <a href="#">Viajes</a>
+    </nav>
+
+    <main class="contenido">
+      <div class="titulo">
+        <h2>Vehículos</h2>
+        <button id="nuevo-btn" class="btn-principal">+ Registrar vehículo</button>
+      </div>
+
+      <!-- Filtros de búsqueda -->
+      <form name="filtros-form" class="filtros">
+        <input type="text" name="placa" placeholder="Placa" />
+        <input type="text" name="tipo" placeholder="Tipo de vehículo" />
+        <select name="estado">
+          <option value="">Todos los estados</option>
+          <option value="disponible">Disponible</option>
+          <option value="en_ruta">En ruta</option>
+          <option value="mantenimiento">Mantenimiento</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+        <button type="submit">Buscar</button>
+        <button type="reset">Limpiar</button>
+      </form>
+
+      <!-- Tabla -->
+      <div class="tabla-contenedor">
+        <table id="vehiculos-table">
+          <thead>
+            <tr>
+              <th>Placa</th>
+              <th>Tipo</th>
+              <th>Marca</th>
+              <th>Modelo</th>
+              <th>Capacidad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Formulario (crear / editar) -->
+    <div id="form-modal" class="modal close">
+      <form name="vehiculo-form" class="modal-contenido" novalidate>
+        <h3 id="form-titulo">Registrar vehículo</h3>
+
+        <div class="grid">
+          <div class="campo">
+            <label>Placa</label>
+            <input type="text" name="placa" maxlength="20" />
+          </div>
+          <div class="campo">
+            <label>Tipo de vehículo</label>
+            <select name="tipo_vehiculo">
+              <option value="">Seleccione...</option>
+              <option value="Camion">Camión</option>
+              <option value="Furgon">Furgón</option>
+              <option value="Tractocamion">Tractocamión</option>
+              <option value="Camioneta">Camioneta</option>
+              <option value="Volqueta">Volqueta</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Marca</label>
+            <input type="text" name="marca" />
+          </div>
+          <div class="campo">
+            <label>Modelo (año)</label>
+            <input type="number" name="modelo" min="1980" />
+          </div>
+          <div class="campo">
+            <label>Capacidad de carga (kg)</label>
+            <input type="number" name="capacidad_carga" min="1" step="0.01" />
+          </div>
+          <div class="campo">
+            <label>Estado</label>
+            <select name="estado">
+              <option value="disponible">Disponible</option>
+              <option value="en_ruta">En ruta</option>
+              <option value="mantenimiento">Mantenimiento</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error hidden"></p>
+
+        <div class="botones">
+          <button type="button" id="cancelar-btn">Cancelar</button>
+          <button type="submit" class="btn-principal">Guardar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="msg-content" class="msg hidden"> <p></p></div>
+
+    <script src="js/services/auth_services.js"></script>
+    <script src="js/services/vehiculos_services.js"></script>
+    <script src="js/components/vehiculos_components.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/vehiculos.js"></script>
+  </body>
+</html>  
