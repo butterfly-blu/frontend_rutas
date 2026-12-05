@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogiTrans Express - Viajes</title>
+    <link rel="stylesheet" href="css/inicio.css" />
+    <link rel="stylesheet" href="css/conductores.css" />
+    <link rel="stylesheet" href="css/modulos.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <h1>LogiTrans Express</h1>
+      <div class="usuario">
+        <span id="nombre-usuario"></span>
+        <span id="rol-usuario" class="rol"></span>
+        <button id="logout-btn">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <a href="inicio.html">Inicio</a>
+      <a href="conductores.html">Conductores</a>
+      <a href="vehiculos.html">Vehículos</a>
+      <a href="rutas.html">Rutas</a>
+      <a href="programacion.html">Programación</a>
+      <a href="viajes.html" class="activo">Viajes</a>
+    </nav>
+
+    <main class="contenido">
+      <div class="titulo">
+        <h2>Seguimiento de viajes</h2>
+      </div>
+
+      <form name="filtros-form" class="filtros">
+        <select name="estado">
+          <option value="">Todos los estados</option>
+          <option value="programado">Programado</option>
+          <option value="en_transito">En tránsito</option>
+          <option value="retrasado">Retrasado</option>
+          <option value="finalizado">Finalizado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <button type="submit">Buscar</button>
+        <button type="reset">Limpiar</button>
+      </form>
+
+      <div class="tabla-contenedor">
+        <table id="viajes-table">
+          <thead>
+            <tr>
+              <th>Salida</th>
+              <th>Ruta</th>
+              <th>Conductor</th>
+              <th>Vehículo</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="6">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Iniciar / novedad / finalizar -->
+    <div id="accion-modal" class="modal close">
+      <form name="accion-form" class="modal-contenido" novalidate>
+        <h3 id="accion-titulo"></h3>
+
+        <div class="campo hidden" id="campo-estado">
+          <label>Estado del viaje</label>
+          <select name="estado">
+            <option value="en_transito">En tránsito</option>
+            <option value="retrasado">Retrasado</option>
+          </select>
+        </div>
+
+        <div class="campo" style="margin-top: 10px">
+          <label>Novedad</label>
+          <textarea name="novedad" placeholder="Describa lo ocurrido (opcional al iniciar o finalizar)"></textarea>
+        </div>
+
+        <p id="form-error" class="form-error hidden"></p>
+
+        <div class="botones">
+          <button type="button" id="cerrar-accion-btn">Cerrar</button>
+          <button type="submit" class="btn-principal">Confirmar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Historial -->
+    <div id="historial-modal" class="modal close">
+      <div class="modal-contenido">
+        <h3 id="historial-titulo">Historial</h3>
+        <ul id="historial-lista" class="historial"></ul>
+        <div class="botones">
+          <button type="button" id="cerrar-historial-btn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="msg-content" class="msg hidden"><p></p></div>
+
+    <script src="js/services/auth_services.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/programaciones_services.js"></script>
+    <script src="js/services/viajes_services.js"></script>
+    <script src="js/components/comunes.js"></script>
+    <script src="js/components/viajes_components.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/viajes.js"></script>
+  </body>
+</html>
