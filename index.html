@@ -1,35 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title> LogiTrans Express - Iniciar sesión</title>
+    <title>LogiTrans Express - Iniciar sesión</title>
     <link rel="stylesheet" href="css/styles.css" />
-</head>
+  </head>
+  <body>
+    <main class="login">
+      <section class="login-marca">
+        <h1>LogiTrans<br />Express</h1>
+        <p>Control de rutas y transporte de carga. Conductores, vehículos y viajes en un solo lugar.</p>
+        <div class="datos">
+          <div><strong>5</strong><span>Microservicios</span></div>
+          <div><strong>24/7</strong><span>Seguimiento</span></div>
+        </div>
+      </section>
 
-<body>
-    <main class="login-container">
-        <form name="login-form" class="login-form">
-            <h1>LogiTrans Express</h1>
-            <p class="subtitulo">Control de rutas y transporte de carga</p>
+      <form name="login-form" class="login-form">
+        <h2>Iniciar sesión</h2>
+        <p class="subtitulo">Ingresa con tu usuario o correo</p>
 
-            <div class="campo">
-                <label for="login"> Usuario o correo</label>
-                <input type="text" id="login" name="login" placeholder="admin" required />
-            </div>
+        <div class="campo">
+          <label for="login">Usuario o correo</label>
+          <input type="text" id="login" name="login" placeholder="admin" required />
+        </div>
 
-            <div class="campo">
-                <label for="contrasena">Contraseña</label>
-                <input type="password" id="contrasena" name="contrasena" placeholder="••••••" required />
-            </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" name="contrasena" placeholder="••••••" required />
+        </div>
 
-            <button type="submit">Iniciar sesión</button>
-            <p id="msg-error" class="msg-error hidden"></p>
-        </form>
+        <button type="submit">Ingresar</button>
+
+        <p id="msg-error" class="msg-error hidden"></p>
+      </form>
     </main>
-    <script src="js/services/auth_services.js"></script>
-<script src="js/app.js"></script>
-</body>
 
+    <script src="js/services/auth_services.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>

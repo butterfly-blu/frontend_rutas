@@ -1,3 +1,19 @@
+/* ===== Base de todas las páginas - LogiTrans Express ===== */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --naranja: #e8611a;
+  --naranja-osc: #c64f0f;
+  --naranja-claro: #fde6d6;
+  --beige: #f5eee4;
+  --beige-osc: #e8dccb;
+  --blanco: #fffdfa;
+  --texto: #2a211c;
+  --text:#382c26;
+  --gris: #7a6d64;
+  --linea: #eadfd1;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,15 +21,18 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f6f9;
-  color: #333;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(160deg, #f6f2ed 0%, #c2b098 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
+/* Barra superior */
 .barra {
-  background: #1e3a5f;
+  background: var(--texto);
   color: #fff;
-  padding: 14px 24px;
+  padding: 14px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -22,7 +41,10 @@ body {
 }
 
 .barra h1 {
-  font-size: 20px;
+  font-family: "Oswald", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 22px;
+  letter-spacing: 0.03em;
 }
 
 .usuario {
@@ -31,10 +53,16 @@ body {
   gap: 12px;
 }
 
+/* El nombre del usuario no se muestra (solo el rol) */
+#nombre-usuario {
+  display: none;
+}
+
 .rol {
-  background: #f28c28;
+  background: var(--naranja);
+  color: #fff;
   padding: 3px 10px;
-  border-radius: 12px;
+  border-radius: 10px;
   font-size: 12px;
   text-transform: capitalize;
 }
@@ -42,55 +70,77 @@ body {
 #logout-btn {
   background: transparent;
   color: #fff;
-  border: 1px solid #fff;
-  padding: 6px 12px;
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
   cursor: pointer;
 }
 
 #logout-btn:hover {
   background: #fff;
-  color: #1e3a5f;
+  color: var(--texto);
 }
 
+/* Menú */
 .menu {
-  background: #fff;
+  background: var(--text);
   display: flex;
-  flex-wrap: wrap;
   gap: 4px;
-  padding: 0 16px;
-  border-bottom: 1px solid #ddd;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--linea);
 }
 
 .menu a {
-  padding: 12px 14px;
+  padding: 14px;
   text-decoration: none;
-  color: #1e3a5f;
+  color: var(--beige);
+  font-weight: 500;
+  font-size: 14px;
   border-bottom: 3px solid transparent;
+  white-space: nowrap;
 }
 
-.menu a:hover,
+.menu a:hover {
+  color: var(--naranja-osc);
+}
+
 .menu a.activo {
-  border-bottom-color: #f28c28;
+  color: var(--naranja-osc);
+  border-bottom-color: var(--naranja);
 }
 
+/* Contenido */
 .contenido {
-  padding: 24px;
+  padding: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
 .contenido h2 {
-  margin-bottom: 8px;
-  color: #1e3a5f;
+  font-family: "Oswald", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 30px;
+  padding-left: 12px;
+  margin-bottom: 12px;
 }
 
+.contenido > p {
+  color: var(--gris);
+}
+
+/* Mensajes flotantes */
 .msg {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background: #b42318;
+  background: #9e2a1b;
   color: #fff;
   padding: 12px 18px;
-  border-radius: 6px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 20;
 }
 
 .hidden {

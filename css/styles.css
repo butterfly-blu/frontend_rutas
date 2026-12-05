@@ -1,41 +1,108 @@
- * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* ===== Login - LogiTrans Express ===== */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --naranja: #e8611a;
+  --naranja-osc: #c64f0f;
+  --beige: #f5eee4;
+  --beige-osc: #e8dccb;
+  --blanco: #fffdfa;
+  --texto: #2a211c;
+  --gris: #7a6d64;
+  --linea: #eadfd1;
 }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-font-family:Georgia, 'Times New Roman', Times, serif;
-background: #72a6fb;
-min-height: 100vh;
-display: flex;
-align-items: center;
-justify-content: center;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(160deg, #f8f2ea 0%, #f1e2d1 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
 }
 
-.login-container {
-width: 100%;
-max-width: 380px;
-padding: 16px;
+.login {
+  width: 100%;
+  max-width: 980px;
+  min-height: 500px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  overflow: hidden;
 }
 
+/* Bloque naranja */
+.login-marca {
+  background: var(--naranja);
+  color: #fff;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.login-marca h1 {
+  font-family: "Oswald", Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 56px;
+  line-height: 0.95;
+}
+
+.login-marca p {
+  max-width: 320px;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.datos {
+  display: flex;
+  gap: 32px;
+}
+
+.datos strong {
+  display: block;
+  font-family: "Oswald", Arial, sans-serif;
+  font-size: 28px;
+}
+
+.datos span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+/* Formulario */
 .login-form {
-  background: #ffffff;
-  padding: 32px 28px;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  background: var(--blanco);
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.login-form h1 {
-  color: #0e223c;
-  text-align: center;
-  font-size: 24px;
+.login-form h2 {
+  font-family: "Oswald", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 30px;
+  margin-bottom: 6px;
 }
 
 .subtitulo {
-  text-align: center;
-  color: #0009bc;
+  color: var(--gris);
   font-size: 14px;
-  margin: 6px 0 24px;
+  margin-bottom: 26px;
 }
 
 .campo {
@@ -44,45 +111,51 @@ padding: 16px;
 
 .campo label {
   display: block;
-  font-size: 14px;
-  color: #0c0505;
+  font-size: 13px;
+  font-weight: 500;
   margin-bottom: 6px;
 }
 
 .campo input {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #021bff;
-  border-radius: 6px;
+  padding: 11px 12px;
+  border: 1px solid var(--beige-osc);
+  border-radius: 8px;
+  background: var(--beige);
+  font: inherit;
   font-size: 15px;
 }
 
 .campo input:focus {
-  outline: none;
-  border-color: #707df6;
+  outline: 2px solid var(--naranja);
+  border-color: transparent;
+  background: #fff;
 }
 
 .login-form button {
   width: 100%;
-  padding: 11px;
-  background: #0b1c34;
-  color: #ffffff;
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--naranja);
+  color: #fff;
   border: none;
-  border-radius: 6px;
-  font-size: 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .login-form button:hover {
-  background: #d9771a;
+  background: var(--naranja-osc);
 }
 
 .msg-error {
   margin-top: 14px;
-  padding: 10px;
-  background: #fde2e2;
-  color: #ad1c19;
-  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fbe3dc;
+  color: #9e2a1b;
+  border-radius: 8px;
   font-size: 14px;
   text-align: center;
 }
