@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogiTrans Express - Programación</title>
+    <link rel="stylesheet" href="css/inicio.css" />
+    <link rel="stylesheet" href="css/conductores.css" />
+    <link rel="stylesheet" href="css/modulos.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <h1>LogiTrans Express</h1>
+      <div class="usuario">
+        <span id="nombre-usuario"></span>
+        <span id="rol-usuario" class="rol"></span>
+        <button id="logout-btn">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <nav class="menu">
+      <a href="inicio.html">Inicio</a>
+      <a href="conductores.html">Conductores</a>
+      <a href="vehiculos.html">Vehículos</a>
+      <a href="rutas.html">Rutas</a>
+      <a href="programacion.html" class="activo">Programación</a>
+      <a href="viajes.html">Viajes</a>
+    </nav>
+
+    <main class="contenido">
+      <div class="titulo">
+        <h2>Programación de viajes</h2>
+        <button id="nuevo-btn" class="btn-principal">+ Programar viaje</button>
+      </div>
+
+      <form name="filtros-form" class="filtros">
+        <select name="estado">
+          <option value="">Todos los estados</option>
+          <option value="programado">Programado</option>
+          <option value="en_transito">En tránsito</option>
+          <option value="retrasado">Retrasado</option>
+          <option value="finalizado">Finalizado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <input type="date" name="fecha" title="Fecha de salida" />
+        <button type="submit">Buscar</button>
+        <button type="reset">Limpiar</button>
+      </form>
+
+      <div class="tabla-contenedor">
+        <table id="programaciones-table">
+          <thead>
+            <tr>
+              <th>Salida</th>
+              <th>Llegada estimada</th>
+              <th>Ruta</th>
+              <th>Conductor</th>
+              <th>Vehículo</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <div id="form-modal" class="modal close">
+      <form name="programacion-form" class="modal-contenido" novalidate>
+        <h3 id="form-titulo">Programar viaje</h3>
+
+        <div class="grid">
+          <div class="campo completo">
+            <label>Ruta</label>
+            <select name="ruta_id"></select>
+          </div>
+          <div class="campo">
+            <label>Conductor</label>
+            <select name="conductor_id"></select>
+          </div>
+          <div class="campo">
+            <label>Vehículo</label>
+            <select name="vehiculo_id"></select>
+          </div>
+          <div class="campo">
+            <label>Fecha de salida</label>
+            <input type="date" name="fecha_salida" />
+          </div>
+          <div class="campo">
+            <label>Hora de salida</label>
+            <input type="time" name="hora_salida" />
+          </div>
+          <div class="campo">
+            <label>Fecha estimada de llegada</label>
+            <input type="date" name="fecha_estimada_llegada" />
+          </div>
+          <div class="campo completo">
+            <label>Observaciones (opcional)</label>
+            <textarea name="observaciones"></textarea>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error hidden"></p>
+
+        <div class="botones">
+          <button type="button" id="cancelar-btn">Cerrar</button>
+          <button type="submit" class="btn-principal">Guardar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="msg-content" class="msg hidden"><p></p></div>
+
+    <script src="js/services/auth_services.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/rutas_services.js"></script>
+    <script src="js/services/programaciones_services.js"></script>
+    <script src="js/components/comunes.js"></script>
+    <script src="js/components/programaciones_components.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/programacion.js"></script>
+  </body>
+</html>
